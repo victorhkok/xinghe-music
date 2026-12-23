@@ -13,6 +13,7 @@ const path = require('path')
 const vm = require('vm')
 const nodeCrypto = require('crypto')
 const nodeZlib = require('zlib')
+const speaker = require('./speaker')
 const dns = require('dns')
 const net = require('net')
 
@@ -1462,6 +1463,22 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (p === '/api/health') return ok(res, { status: 'ok', version: '3.5.0', time: Date.now(), customSources: sourceStore.size, complianceMode: COMPLIANCE_MODE })
+
+    if (p === '/api/speaker/discover') {
+      const list = await speaker.discover()
+      const out = []
+      for (const d of list) { try { out.push(await speaker.describe(d.location)) } catch {} }
+      return ok(res, out.filter(d => d.controlUrl))
+    }
+    if (p === '/api/speaker/play') {
+      const c = q.get('control'), url = q.get('url')
+      if (!c || !url) return fail(res, 400, '缺少 control 或 url')
+      await speaker.play(c, url, q.get('title') || '')
+      return ok(res, { playing: true })
+    }
+    if (p === '/api/speaker/pause') { await speaker.pause(q.get('control')); return ok(res, { paused: true }) }
+    if (p === '/api/speaker/stop') { await speaker.stop(q.get('control')); return ok(res, { stopped: true }) }
+    if (p === '/api/speaker/resume') { await speaker.resume(q.get('control')); return ok(res, { playing: true }) }
 
     if (p === '/api/share') return ok(res, await parseShare(q.get('url') || q.get('text')))
 
