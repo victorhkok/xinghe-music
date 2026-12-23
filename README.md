@@ -86,3 +86,17 @@ node server/index.js 8765
 - 本项目采用**非商业学习许可**（见 [LICENSE](./LICENSE)），仅供个人技术学习与交流，请勿商用、二次分发或对外公开部署。
 - 本软件不存储、不分发任何音乐内容，搜索结果与播放链接来自第三方公开网络，稳定性与音质无法保证。
 - 因使用本软件产生的版权及其他法律责任由使用者自行承担；如权利人认为内容侵权，请通过 Issues 联系删除。
+## 小米音箱推送（测试中）
+
+支持原厂小爱 DLNA 投送与 xiaoai-patch 刷机 UPnP。
+
+xiaoai-patch 支持型号：
+
+- LX06 小爱音箱 Pro
+- L06A 小爱音箱
+- LX01 AI 音箱 Mini
+- L09A Art（L09B 未测试）
+
+LX05/L15A 不支持刷机。
+
+接口：`/api/speaker/discover`、`/api/speaker/play`、`/api/speaker/pause`、`/api/speaker/stop`、`/api/speaker/resume`。
