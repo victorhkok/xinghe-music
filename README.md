@@ -1,3 +1,5 @@
+> **来源声明**：本仓库 fork 自 [hfhzzdx/xinghe-music](https://github.com/hfhzzdx/xinghe-music)，遵循上游非商业学习许可，禁止商用与对外公开部署，版权归原作者所有。本 fork 仅供个人技术学习与交流，不商用、不收费，请尊重版权、支持正版。
+
 # 星河音乐 · Xinghe Music
 
 跨平台音乐客户端（Windows x64 / Android），安装即用，无需配置代理或服务器。当前版本 **v3.8.6**（合规模式）。
